@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: rgb(15 23 43);
+  --color-secondary: rgb(28 43 81);
+  /* --color-background: rgb(248 250 252);
+  --color-foreground: rgb(15 23 42); */
+  --color-button: rgb(81 28 69);
+}
+
+body {
+  font-family: "Chakra Petch";
+}
