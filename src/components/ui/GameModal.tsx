@@ -1,26 +1,21 @@
-import { useState } from "react";
 import Modal from "react-modal";
 import { AiOutlineCloseSquare } from "react-icons/ai";
+import type { Game } from "../game/Types";
+import { GameComponents } from "../game/GameComponents";
 
 Modal.setAppElement("#root");
 
 interface GameProps {
-    game: React.ReactNode; 
+  game?: Game | null;
+  closeModal: () => void;
+  modalIsOpen: boolean;
 }
 
-export function GameModal({game}: GameProps) {
-  const [modalIsOpen, setModalIsOpen] = useState(false);
+export function GameModal({ game, closeModal, modalIsOpen }: GameProps) {
+  const SelectedGameComponent = game ? GameComponents[game.id] : null;
 
-  function closeModal() {
-    setModalIsOpen(false);
-  }
-
-  function openModal() {
-    setModalIsOpen(true);
-  }
   return (
     <>
-      <button onClick={openModal}>Open Modal</button>
       <Modal
         isOpen={modalIsOpen}
         onRequestClose={closeModal}
@@ -29,12 +24,16 @@ export function GameModal({game}: GameProps) {
         shouldCloseOnEsc={true}
       >
         <div className="flex justify-end p-2 group">
-          <button onClick={closeModal} className="hover:cursor-pointer" >
+          <button onClick={closeModal} className="hover:cursor-pointer">
             <AiOutlineCloseSquare size={40} color="white" />
           </button>
         </div>
         <div>
-            {game}
+          {SelectedGameComponent ? (
+            <SelectedGameComponent />
+          ) : (
+            <p>Kunde inte ladda speled med id: {game?.id} </p>
+          )}{" "}
         </div>
       </Modal>
     </>

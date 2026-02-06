@@ -11,14 +11,14 @@ export function GameGrid({onSelectGame}: GameGridProps) {
   const [hovered, setHovered] = useState<number | null>(null);
 
   const games: Game[] = [
-    { id: "clicking-race", title: "ClickingRace", content: <ClickingRace /> },
+    { id: "clicking_Race", title: "ClickingRace", content: <ClickingRace /> },
     { id: "soon-1", title: "New game coming soon...", content: null },
     { id: "soon-2", title: "New game coming soon...", content: null },
   ];
 
-  function handleClick() {
-    console.log("du klickade på spelet", onSelectGame);
-    onSelectGame();
+  function handleClick(game : Game) {
+    console.log("du klickade på spelet", game);
+    onSelectGame(game);
   }
 
   return (
@@ -28,7 +28,7 @@ export function GameGrid({onSelectGame}: GameGridProps) {
         <GameCard
           title={game.title}
           children={game.content}
-          onClick={() => handleClick(selectedGame)}
+          onClick={() => handleClick(game)}
           key={game.id}
           index={i}
           isHovered={hovered === i}

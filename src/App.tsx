@@ -7,10 +7,16 @@ import type {Game} from "./components/game/Types";
 
 function App() {
   const [selectedGame, setSelectedGame] = useState<Game | null>();
+    const [modalIsOpen, setModalIsOpen] = useState(false);
+
+  function closeModal() {
+    setModalIsOpen(false);
+  }
 
   const selectGame = (game: Game) => {
-    console.log("Id from child", game);
+    console.log("Game from child", game);
     setSelectedGame(game);
+    setModalIsOpen(true);
   };
 
   return (
@@ -21,8 +27,8 @@ function App() {
         <h1 className=" sm:mt-8 sm:mb-8 text-2xl sm:text-3xl md:text-4xl font-bold text-center underline">
           Welcome to the Arcade Hub!
         </h1>
-        <GameGrid selectGame={selectGame} />
-        <GameModal game={selectGame} />
+        <GameGrid onSelectGame={selectGame} />
+        <GameModal game={selectedGame} modalIsOpen={modalIsOpen} closeModal={closeModal}/>
       </main>
     </div>
   );
